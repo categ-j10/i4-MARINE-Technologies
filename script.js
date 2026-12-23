@@ -52,7 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
     ".showcase-header, .subgroup-header, .diagram-card, .diagram-center, " +
     ".product-rich-card, .spec-table-wrap, .tree-product-header, " +
     ".tree-spec-card, .tree-center-visual, .category-divider, " +
-    ".subfleet-header"
+    ".subfleet-header, .domain-card, .events-heading, .events-column, " +
+    ".founder-card, .partner-tile, .startup-pillar, .startup-vision-box, .category-banner, " +
+    ".product-card, .detail-specs-section"
   );
 
   animatedElements.forEach(element => {
@@ -82,100 +84,250 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Contact form: prepare an email for the visitor
+  // Shuffling headline words (01 / WHO WE ARE)
+  const wordRotators = document.querySelectorAll(".word-rotator[data-words]");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  wordRotators.forEach(rotator => {
+    let words = [];
+    try {
+      words = JSON.parse(rotator.dataset.words || "[]");
+    } catch (_) {
+      words = [];
+    }
+    const textEl = rotator.querySelector(".word-rotator-text");
+    if (!textEl || words.length < 2 || prefersReducedMotion) return;
+
+    let wordIndex = 0;
+    setInterval(() => {
+      textEl.classList.add("is-exit");
+      setTimeout(() => {
+        wordIndex = (wordIndex + 1) % words.length;
+        textEl.textContent = words[wordIndex];
+        textEl.classList.remove("is-exit");
+        textEl.classList.add("is-enter");
+        void textEl.offsetWidth;
+        textEl.classList.remove("is-enter");
+      }, 340);
+    }, 2800);
+  });
+
+  // Contact form: submit directly without forcing OS mail client open
   const contactForm = document.getElementById("contactForm");
 
   if (contactForm) {
-    contactForm.addEventListener("submit", event => {
+    const confirmBox = document.getElementById("formConfirmation");
+    const confirmSummary = document.getElementById("confirmSummary");
+    const confirmWaBtn = document.getElementById("confirmWhatsApp");
+    const confirmCopyBtn = document.getElementById("confirmCopy");
+    const confirmEmailBtn = document.getElementById("confirmEmail");
+    const confirmResetBtn = document.getElementById("confirmReset");
+
+    contactForm.addEventListener("submit", async event => {
       event.preventDefault();
 
       if (!contactForm.reportValidity()) return;
 
       const formData = new FormData(contactForm);
-
       const name = String(formData.get("name") || "").trim();
       const email = String(formData.get("email") || "").trim();
       const phone = String(formData.get("phone") || "").trim();
       const interest = String(formData.get("interest") || "").trim();
       const message = String(formData.get("message") || "").trim();
+      const submitBtn = contactForm.querySelector(".submit-button");
+      const status = contactForm.querySelector(".form-status");
+      const endpoint = (contactForm.dataset.endpoint || "").trim();
 
-      const subject = encodeURIComponent(
-        `Website enquiry from ${name}` +
-        (interest ? ` - ${interest}` : "")
-      );
-
-      const body = encodeURIComponent(
-        `Hello i4-Marine Technologies,\n\n` +
+      const plainSummary =
         `Name: ${name}\n` +
         `Email: ${email}\n` +
         `Phone: ${phone || "Not provided"}\n` +
-        `Area of interest: ${interest || "Not specified"}\n\n` +
-        `Project details:\n${message}\n\n` +
-        `Sent from the i4-Marine Technologies website.`
+        `Area of interest: ${interest || "Not specified"}\n` +
+        `Message: ${message}`;
+
+      const waText = encodeURIComponent(
+        `Hello i4-Marine Technologies,\n\n${plainSummary}`
+      );
+      const mailSubject = encodeURIComponent(
+        `Website enquiry from ${name}` + (interest ? ` - ${interest}` : "")
+      );
+      const mailBody = encodeURIComponent(
+        `Hello i4-Marine Technologies,\n\n${plainSummary}\n\nSent from the i4-Marine Technologies website.`
       );
 
-      const status = contactForm.querySelector(".form-status");
+      // If a real form backend endpoint (e.g. Formspree / Web3Forms / API) is configured, POST directly
+      const confirmTitle = confirmBox ? confirmBox.querySelector("h3") : null;
+      const confirmLead = confirmBox ? confirmBox.querySelector("p") : null;
+      let submittedToEndpoint = false;
+      let endpointFailed = false;
 
-      if (status) {
-        status.textContent =
-          "Opening your email application. Please review the enquiry and press Send.";
-      }
-
-      window.location.href =
-        `mailto:contact@i4-marine.com?subject=${subject}&body=${body}`;
-    });
-  }
-
-  // Catalog sticky navigation active pill highlight on scroll
-  const catalogPills = document.querySelectorAll(".catalog-pill");
-  const trackedSections = Array.from(catalogPills)
-    .map(pill => {
-      const href = pill.getAttribute("href");
-      return href && href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
-    })
-    .filter(Boolean);
-
-  if (catalogPills.length && trackedSections.length) {
-    function updateActiveCatalogPill() {
-      const scrollPosition = window.scrollY + 140;
-      let activeId = "";
-
-      for (let i = 0; i < trackedSections.length; i++) {
-        const sec = trackedSections[i];
-        if (sec.offsetTop <= scrollPosition) {
-          activeId = sec.id;
+      if (endpoint) {
+        if (submitBtn) submitBtn.disabled = true;
+        if (status) status.textContent = "Submitting your enquiry...";
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name, email, phone, interest, message })
+          });
+          if (!response.ok) throw new Error("Submission failed");
+          submittedToEndpoint = true;
+          if (status) status.textContent = "";
+          contactForm.reset();
+        } catch (err) {
+          endpointFailed = true;
+          if (status) status.textContent = "";
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
+      } else {
+        if (status) status.textContent = "";
       }
 
-      catalogPills.forEach(pill => {
-        const targetHref = pill.getAttribute("href");
-        if (targetHref === `#${activeId}`) {
-          pill.classList.add("active");
+      if (confirmBox) {
+        if (confirmTitle && confirmLead) {
+          if (submittedToEndpoint) {
+            confirmTitle.textContent = "Enquiry submitted";
+            confirmLead.textContent =
+              "Thank you for reaching out! Your enquiry has been sent to our team. You can also message us on WhatsApp or keep a copy of the summary below.";
+          } else if (endpointFailed) {
+            confirmTitle.textContent = "Submission service unavailable";
+            confirmLead.textContent =
+              "We could not reach the submission service right now. Please send your summary below via WhatsApp, copy it, or open it in your email app.";
+          } else {
+            confirmTitle.textContent = "Enquiry ready & saved on screen";
+            confirmLead.textContent =
+              "Thank you for reaching out! Send this summary to our team instantly via WhatsApp, copy it, or optionally open it in your email app.";
+          }
+        }
+        if (confirmSummary) confirmSummary.textContent = plainSummary;
+        if (confirmWaBtn) confirmWaBtn.href = `https://wa.me/919822846604?text=${waText}`;
+        if (confirmEmailBtn) {
+          confirmEmailBtn.href = `mailto:contact@i4-marine.com?subject=${mailSubject}&body=${mailBody}`;
+        }
+        contactForm.style.display = "none";
+        confirmBox.hidden = false;
+        confirmBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    if (confirmCopyBtn) {
+      confirmCopyBtn.addEventListener("click", () => {
+        const text = confirmSummary ? confirmSummary.textContent : "";
+        if (!text) return;
+        const orig = confirmCopyBtn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            confirmCopyBtn.textContent = "Copied!";
+            setTimeout(() => { confirmCopyBtn.textContent = orig; }, 2000);
+          }).catch(() => {
+            confirmCopyBtn.textContent = "Copy manually above";
+            setTimeout(() => { confirmCopyBtn.textContent = orig; }, 2500);
+          });
         } else {
-          pill.classList.remove("active");
+          confirmCopyBtn.textContent = "Copy manually above";
+          setTimeout(() => { confirmCopyBtn.textContent = orig; }, 2500);
         }
       });
     }
 
-    window.addEventListener("scroll", updateActiveCatalogPill, { passive: true });
-    updateActiveCatalogPill();
+    if (confirmResetBtn) {
+      confirmResetBtn.addEventListener("click", () => {
+        contactForm.reset();
+        contactForm.style.display = "";
+        if (confirmBox) confirmBox.hidden = true;
+      });
+    }
+  }
 
-    // Smooth scroll offset adjustment for sticky navigation bar
-    catalogPills.forEach(pill => {
-      pill.addEventListener("click", e => {
-        const href = pill.getAttribute("href");
-        if (href && href.startsWith("#")) {
-          const target = document.getElementById(href.slice(1));
-          if (target) {
-            e.preventDefault();
-            const navBar = document.querySelector(".catalog-nav");
-            const navHeight = navBar ? navBar.offsetHeight : 60;
-            const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
-            window.scrollTo({ top: targetPos, behavior: "smooth" });
+  // Products & Services Category Filter Tabs (supports ?category= and #hash deep links)
+  const filterTabs = document.querySelectorAll(".catalog-pill[data-filter]");
+  const categorySections = document.querySelectorAll(".showcase-section[data-category]");
+
+  if (filterTabs.length && categorySections.length) {
+    function applyCategoryFilter(filterKey, updateUrl = false) {
+      const normalized = filterKey || "all";
+      let matched = false;
+
+      categorySections.forEach(sec => {
+        const cat = sec.dataset.category;
+        const show = normalized === "all" || cat === normalized;
+        sec.classList.toggle("is-hidden", !show);
+        if (show) {
+          matched = true;
+          // Ensure newly revealed cards are visible immediately
+          sec.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+        }
+      });
+
+      const finalKey = matched ? normalized : "all";
+      if (!matched) {
+        categorySections.forEach(sec => sec.classList.remove("is-hidden"));
+      }
+
+      filterTabs.forEach(tab => {
+        const isActive = tab.dataset.filter === finalKey;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-pressed", String(isActive));
+      });
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (finalKey === "all") {
+          url.searchParams.delete("category");
+        } else {
+          url.searchParams.set("category", finalKey);
+        }
+        url.searchParams.delete("sub");
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      }
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener("click", e => {
+        e.preventDefault();
+        const key = tab.dataset.filter || "all";
+        applyCategoryFilter(key, true);
+        const navBar = document.querySelector(".catalog-nav");
+        if (navBar) {
+          const top = navBar.getBoundingClientRect().top + window.scrollY - 20;
+          if (window.scrollY > top) {
+            window.scrollTo({ top, behavior: "smooth" });
           }
         }
       });
     });
+
+    // Apply initial filter from URL query (?category=...) or hash (#tourism, #scientific, etc.)
+    const params = new URLSearchParams(window.location.search);
+    const rawCat = params.get("category") || (window.location.hash ? window.location.hash.slice(1) : "");
+    let paramSub = params.get("sub");
+
+    // Map legacy category keys cleanly onto the 2-section catalog (tourism / scientific)
+    const categoryAliases = {
+      "tourism": { cat: "tourism" },
+      "e-boats": { cat: "tourism" },
+      "scientific": { cat: "scientific" },
+      "propulsion": { cat: "scientific", sub: "propulsion-group" },
+      "services": { cat: "scientific", sub: "services-group" }
+    };
+
+    const resolved = categoryAliases[rawCat];
+    if (resolved) {
+      applyCategoryFilter(resolved.cat, false);
+      if (!paramSub && resolved.sub) paramSub = resolved.sub;
+    } else {
+      applyCategoryFilter("all", false);
+    }
+
+    if (paramSub) {
+      const subTarget = document.getElementById(paramSub);
+      if (subTarget) {
+        setTimeout(() => {
+          subTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
+    }
   }
 
   // Mobile touch interaction for tree diagram specification cards
@@ -299,7 +451,8 @@ document.addEventListener("DOMContentLoaded", () => {
       // Check media type of the newly activated slide
       const video = nextSlide.querySelector("video");
       if (video) {
-        // VIDEO SLIDE: Autoplay muted and listen for completion
+        // VIDEO SLIDE: Autoplay muted (no loop so ended fires) and transition to image when complete
+        video.loop = false;
         video.muted = true;
         video.playsInline = true;
         video.setAttribute("muted", "");
@@ -336,8 +489,8 @@ document.addEventListener("DOMContentLoaded", () => {
           });
         }
       } else {
-        // IMAGE SLIDE: Display for designated duration (default 4000ms) then advance
-        const duration = parseInt(nextSlide.dataset.duration || "4000", 10);
+        // IMAGE SLIDE: Display for designated duration (default 5000ms) then return to video
+        const duration = parseInt(nextSlide.dataset.duration || "5000", 10);
         slideTimer = setTimeout(() => {
           goToSlide(currentIndex + 1);
         }, duration);
@@ -433,9 +586,11 @@ document.addEventListener("DOMContentLoaded", () => {
     currentCarouselSlides = Array.from(carouselEl.querySelectorAll(".carousel-slide"));
     currentSlideIndex = initialSlideIndex >= 0 ? initialSlideIndex : 0;
 
-    // Get product title
-    const block = carouselEl.closest(".tree-product-block");
-    const titleEl = block ? block.querySelector(".tree-product-title") : null;
+    // Get product title (works on both tree layout and detail page)
+    const block = carouselEl.closest(".tree-product-block, .detail-hero");
+    const titleEl = block
+      ? block.querySelector(".tree-product-title, .detail-title")
+      : document.querySelector(".detail-title");
     if (lightboxTitle && titleEl) {
       lightboxTitle.textContent = titleEl.textContent.trim();
     }
