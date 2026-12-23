@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06131c">
+  <link rel="icon" type="image/png" href="images/logo-mark.png">
   <title>About Us | i4-Marine Technologies</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -13,12 +13,20 @@
 <body>
 
 <header class="site-header">
-  <a class="brand" href="index.html"><span class="brand-symbol">i4</span><span class="brand-name">MARINE<small>TECHNOLOGIES</small></span></a>
+  <a class="brand" href="index.html" aria-label="i4-Marine Technologies Home">
+    <span class="brand-logo-mark">
+      <img src="images/logo-mark.png" alt="i4-Marine Technologies logo">
+    </span>
+    <span class="brand-text">
+      <span class="brand-symbol">i4MT</span>
+      <span class="brand-name">i4-MARINE<small>TECHNOLOGIES</small></span>
+    </span>
+  </a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   <nav class="main-nav">
     <a href="index.html">Home</a>
     <a class="active" href="about.html">About us</a>
-    <a href="products.html">Programs &amp; products</a>
+    <a href="products.html">Products and Services</a>
     <a class="nav-contact" href="contact.html">Contact ↗</a>
   </nav>
 </header>
@@ -26,7 +34,7 @@
 <main>
   <section class="page-hero about-hero">
     <div class="page-hero-content">
-      <p class="eyebrow">ABOUT i4-MARINE / 01</p>
+      <p class="eyebrow">ABOUT i4-MARINE</p>
       <h1>Built by curiosity.<br><em>Driven by purpose.</em></h1>
       <p>A multidisciplinary team working to make marine technology more capable, useful and responsible.</p>
     </div>
@@ -34,14 +42,14 @@
   </section>
 
   <section class="section-pad about-intro">
-    <div class="section-kicker"><span>01 / WHO WE ARE</span><span>PEOPLE · IDEAS · ENGINEERING</span></div>
+    <div class="section-kicker"><span>WHO WE ARE</span><span>PEOPLE · IDEAS · ENGINEERING</span></div>
     <div class="about-big-grid">
       <h2>A team looking<br><em>beneath the surface.</em></h2>
       <div>
         <p class="lead">
-          We are a highly motivated team of innovators, technologists,
-          designers, scientists and engineers specialising in autonomous
-          marine mobility and underwater technology.
+          i4-Marine Technologies is a startup founded by experienced product
+          designers, technologists, scientists, and engineers specialising in
+          advanced exploration techniques and sustainable marine mobility.
         </p>
         <p>
           Our work is driven by the belief that thoughtful engineering can
@@ -51,60 +59,232 @@
         </p>
       </div>
     </div>
+
+    <div class="startup-vision-box">
+      <span class="startup-vision-label">OUR VISION</span>
+      <p>
+        To design, develop, and manufacture innovative autonomous surface and
+        underwater vehicles and systems for marine applications.
+      </p>
+    </div>
+
+    <div class="startup-pillars" aria-label="Core innovation focus">
+      <div class="startup-pillar">
+        <span class="startup-pillar-num">01</span>
+        <p>Innovation of state-of-the-art autonomous systems</p>
+      </div>
+      <div class="startup-pillar">
+        <span class="startup-pillar-num">02</span>
+        <p>Pioneering intelligent aquatic platforms</p>
+      </div>
+      <div class="startup-pillar">
+        <span class="startup-pillar-num">03</span>
+        <p>Integration of multiple green technologies on-board</p>
+      </div>
+      <div class="startup-pillar">
+        <span class="startup-pillar-num">04</span>
+        <p>Smart technology application</p>
+      </div>
+      <div class="startup-pillar">
+        <span class="startup-pillar-num">05</span>
+        <p>Realization of Make in India products</p>
+      </div>
+    </div>
   </section>
 
-  <section class="values-section">
+  <section class="values-section" id="conservation">
     <div class="values-image"></div>
     <div class="values-content">
       <p class="eyebrow">WHAT GUIDES US</p>
       <h2>Technology<br>with <em>intent.</em></h2>
       <div class="value-item">
-        <span>01</span><div>
+        <div>
           <h3>Make it meaningful</h3>
           <p>We focus on real marine challenges and applications where engineering can make a difference.</p>
         </div>
       </div>
       <div class="value-item">
-        <span>02</span><div>
+        <div>
           <h3>Think across disciplines</h3>
           <p>Robotics, design, boat building, electronics and marine science inform the way we work.</p>
         </div>
       </div>
       <div class="value-item">
-        <span>03</span><div>
+        <div>
           <h3>Respect the resource</h3>
-          <p>Our ambition is to support a more informed and responsible relationship with water.</p>
+          <p>Our ambition is to support water conservation and a more informed, responsible relationship with water.</p>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section-pad team-section">
-    <div class="section-kicker"><span>02 / OUR TEAM</span><span>MULTIDISCIPLINARY BY DESIGN</span></div>
+    <div class="section-kicker"><span>OUR TEAM</span><span>MULTIDISCIPLINARY BY DESIGN</span></div>
     <div class="team-heading">
       <h2>Different expertise.<br><em>Shared direction.</em></h2>
       <p>Our team combines hands-on technical capabilities with guidance from experienced practitioners and advisors across related fields.</p>
     </div>
     <div class="expertise-grid">
-      <article class="expertise-card"><span>01 / ENGINEERING</span><h3>Design engineers</h3><p>Electronics and mechanical engineering expertise supporting marine system development.</p></article>
-      <article class="expertise-card"><span>02 / FABRICATION</span><h3>Boat building &amp; marine engineering</h3><p>Practical experience in boat planning, marine engineering and testing.</p></article>
-      <article class="expertise-card"><span>03 / ROBOTICS</span><h3>Robotics &amp; automation</h3><p>Technical insight into autonomous systems, controls and emerging applications.</p></article>
-      <article class="expertise-card"><span>04 / PRODUCT DESIGN</span><h3>Product design professionals</h3><p>User-oriented design, product innovation, process development and CAD technologies.</p></article>
-      <article class="expertise-card"><span>05 / MOBILITY</span><h3>Unmanned mobility experts</h3><p>Guidance on applications across unmanned and autonomous platforms.</p></article>
-      <article class="expertise-card"><span>06 / MARINE SCIENCE</span><h3>Marine sciences &amp; technology</h3><p>Domain experience helping identify promising applications for marine technologies.</p></article>
+      <article class="expertise-card"><span>ENGINEERING</span><h3>Design engineers</h3><p>Electronics and mechanical engineering expertise supporting marine system development.</p></article>
+      <article class="expertise-card"><span>FABRICATION</span><h3>Boat building &amp; marine engineering</h3><p>Practical experience in boat planning, marine engineering and testing.</p></article>
+      <article class="expertise-card"><span>ROBOTICS</span><h3>Robotics &amp; automation</h3><p>Technical insight into autonomous systems, controls and emerging applications.</p></article>
+      <article class="expertise-card"><span>PRODUCT DESIGN</span><h3>Product design professionals</h3><p>User-oriented design, product innovation, process development and CAD technologies.</p></article>
+      <article class="expertise-card"><span>MOBILITY</span><h3>Unmanned mobility experts</h3><p>Guidance on applications across unmanned and autonomous platforms.</p></article>
+      <article class="expertise-card"><span>MARINE SCIENCE</span><h3>Marine sciences &amp; technology</h3><p>Domain experience helping identify promising applications for marine technologies.</p></article>
     </div>
   </section>
 
-  <section class="section-pad support-section">
-    <div class="section-kicker"><span>03 / OUR ECOSYSTEM</span><span>SUPPORTED BY · ADVISORS</span></div>
+  <!-- Founders & Leadership -->
+  <section class="section-pad founders-section" id="founders">
+    <div class="section-kicker"><span>LEADERSHIP &amp; ADVISORS</span><span>THE PEOPLE BEHIND i4-MARINE</span></div>
+    <h2 style="font-size: clamp(38px, 5.2vw, 72px); margin: 54px 0 16px;">People behind<br><em>the engineering.</em></h2>
+    <p class="support-copy">
+      Guided by seasoned experts across robotics, marine instrumentation,
+      electronics system design, boat building, and product engineering.
+    </p>
+    <div class="founders-grid">
+      <article class="founder-card">
+        <div class="founder-photo-wrap">
+          <img src="images/team-alok-mukherjee.png" alt="Alok Mukherjee" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <span class="founder-role">Robotics · DRDO</span>
+          <h3>Alok Mukherjee</h3>
+          <p>Group Director – Robotics, DRDO, Pune</p>
+        </div>
+      </article>
+      <article class="founder-card">
+        <div class="founder-photo-wrap">
+          <img src="images/team-sanjeev-afzulpurkar.png" alt="Sanjeev Afzulpurkar" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <span class="founder-role">Marine Instrumentation</span>
+          <h3>Sanjeev Afzulpurkar</h3>
+          <p>Head Marine Instrumentation, NIO, Goa</p>
+        </div>
+      </article>
+      <article class="founder-card">
+        <div class="founder-photo-wrap">
+          <img src="images/team-raja-mahbubani.png" alt="Raja Mahbubani" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <span class="founder-role">Electronics Systems</span>
+          <h3>Raja Mahbubani</h3>
+          <p>IITB Alumni, Electronics System Design</p>
+        </div>
+      </article>
+      <article class="founder-card">
+        <div class="founder-photo-wrap">
+          <img src="images/team-sunny-sebastian.png" alt="Sunny Sebastian" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <span class="founder-role">Boat Building</span>
+          <h3>Sunny Sebastian</h3>
+          <p>Experienced Boat Builder</p>
+        </div>
+      </article>
+      <article class="founder-card">
+        <div class="founder-photo-wrap">
+          <img src="images/team-prakash-khanzode.png" alt="Prakash Khanzode" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <span class="founder-role">Product Design</span>
+          <h3>Prakash Khanzode</h3>
+          <p>NID + VJTI, Mech. Engineer &amp; Product Designer</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Partners & Ecosystem Logos -->
+  <section class="section-pad support-section" id="partners" style="border-top: 1px solid var(--line);">
+    <div class="section-kicker"><span>OUR ECOSYSTEM</span><span>ENDORSED · SUPPORTED · FUNDED</span></div>
     <h2>Progress is a <em>team effort.</em></h2>
     <p class="support-copy">
-      We value the institutions, specialists and industry practitioners
-      who contribute perspective, experience and guidance to our work.
+      Building novel marine technologies endorsed, supported, and funded by
+      leading Indian Institute of Technology innovation hubs, academic
+      institutions, and industry partners.
     </p>
-    <div class="support-note">
-      Add the original approved IHFC, partner and advisor logos here.
-      Use the supplied company logo assets to preserve their identity.
+
+    <div class="partner-group">
+      <div class="partner-group-head">
+        <h3>Endorsed, Supported and Funded by</h3>
+        <span>5 IIT Technology Innovation Hubs</span>
+      </div>
+      <div class="partner-tiles cols-5">
+        <div class="partner-tile">
+          <img src="images/partner-tih-mumbai.png" alt="TIH Foundation for IoT &amp; IoE, IIT Mumbai" loading="lazy">
+          <span class="partner-tile-caption">IIT Mumbai</span>
+        </div>
+        <div class="partner-tile">
+          <img src="images/partner-tih-hyderabad.png" alt="TiHAN, IIT Hyderabad" loading="lazy">
+          <span class="partner-tile-caption">IIT Hyderabad</span>
+        </div>
+        <div class="partner-tile">
+          <img src="images/partner-tih-delhi.jpg" alt="IHFC - I-Hub Foundation for Cobotics, IIT Delhi" loading="lazy">
+          <span class="partner-tile-caption">IIT Delhi</span>
+        </div>
+        <div class="partner-tile">
+          <img src="images/partner-tih-guwahati.jpg" alt="Technology Innovation Hub, IIT Guwahati" loading="lazy">
+          <span class="partner-tile-caption">IIT Guwahati</span>
+        </div>
+        <div class="partner-tile">
+          <img src="images/partner-tih-mandi.png" alt="IIT Mandi iHub &amp; HCI Foundation" loading="lazy">
+          <span class="partner-tile-caption">IIT Mandi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="partner-two-col">
+      <div class="partner-group">
+        <div class="partner-group-head">
+          <h3>Academic &amp; Technology Collaborations</h3>
+          <span>4 Institutions</span>
+        </div>
+        <div class="partner-tiles cols-2">
+          <div class="partner-tile">
+            <img src="images/partner-acad-diat.png" alt="Defence Institute of Advanced Technology, Pune" loading="lazy">
+            <span class="partner-tile-caption">DIAT, Pune</span>
+          </div>
+          <div class="partner-tile">
+            <img src="images/partner-acad-vit.jpg" alt="Vellore Institute of Technology, Chennai" loading="lazy">
+            <span class="partner-tile-caption">VIT, Chennai</span>
+          </div>
+          <div class="partner-tile">
+            <img src="images/partner-acad-cdac.png" alt="C-DAC" loading="lazy">
+            <span class="partner-tile-caption">C-DAC</span>
+          </div>
+          <div class="partner-tile">
+            <img src="images/partner-acad-mitwpu.png" alt="MIT-WPU Subsea Lab, Pune" loading="lazy">
+            <span class="partner-tile-caption">MIT-WPU Subsea Lab</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner-group">
+        <div class="partner-group-head">
+          <h3>Industry Partners</h3>
+          <span>4 Partners</span>
+        </div>
+        <div class="partner-tiles cols-2">
+          <div class="partner-tile">
+            <img src="images/partner-ind-sunny.jpg" alt="Sunny Boats" loading="lazy">
+            <span class="partner-tile-caption">Sunny Boats</span>
+          </div>
+          <div class="partner-tile">
+            <img src="images/partner-ind-onio.png" alt="ONIO Design" loading="lazy">
+            <span class="partner-tile-caption">ONIO Design</span>
+          </div>
+          <div class="partner-tile">
+            <img src="images/partner-ind-theta.png" alt="THETA Controls" loading="lazy">
+            <span class="partner-tile-caption">THETA Controls</span>
+          </div>
+          <div class="partner-tile">
+            <img src="images/partner-ind-srishti.png" alt="Srishti Robotics" loading="lazy">
+            <span class="partner-tile-caption">Srishti Robotics</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -117,13 +297,38 @@
 
 <footer class="site-footer">
   <div class="footer-top">
-    <a class="brand" href="index.html"><span class="brand-symbol">i4</span><span class="brand-name">MARINE<small>TECHNOLOGIES</small></span></a>
+    <a class="brand" href="index.html" aria-label="i4-Marine Technologies Home">
+      <span class="brand-logo-mark">
+      <img src="images/logo-mark.png" alt="i4-Marine Technologies logo">
+    </span>
+      <span class="brand-text">
+        <span class="brand-symbol">i4MT</span>
+        <span class="brand-name">i4-MARINE<small>TECHNOLOGIES</small></span>
+      </span>
+    </a>
     <p>Engineering a more capable<br>relationship with water.</p>
+    <div class="footer-social-wrap">
+      <span class="footer-social-label">CONNECT WITH US</span>
+      <div class="footer-social-icons">
+        <a class="footer-icon-link whatsapp" href="https://wa.me/919822846604?text=Hello%20i4-Marine%20Technologies%2C%20I%20would%20like%20to%20enquire%20about%20your%20marine%20technologies%20and%20solutions." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="Chat with i4-Marine on WhatsApp">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24m4.57 11.85c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.65.81-.8 1-.15.17-.3.19-.55.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.3-.23.25-.87.85-.87 2.08s.89 2.41 1.02 2.58c.13.17 1.76 2.68 4.25 3.76.59.26 1.05.41 1.41.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.59.21-1.1.15-1.2-.06-.11-.22-.17-.47-.29z"/></svg>
+        </a>
+        <a class="footer-icon-link instagram" href="https://www.instagram.com/i4marinetechnologies/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Follow i4-Marine on Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a class="footer-icon-link facebook" href="https://www.facebook.com/i4marine" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Follow i4-Marine on Facebook">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a class="footer-icon-link youtube" href="https://www.youtube.com/@i4marine" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="Subscribe to i4-Marine on YouTube">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+    </div>
     <a class="footer-cta" href="contact.html">Have a project in mind? ↗</a>
   </div>
   <div class="footer-bottom">
     <span>© <span data-year>2026</span> i4-Marine Technologies Pvt. Ltd.</span>
-    <div><a href="index.html">Home</a><a href="products.html">Programs</a><a href="contact.html">Contact</a></div>
+    <div><a href="index.html">Home</a><a href="products.html">Products and Services</a><a href="contact.html">Contact</a></div>
     <span>PUNE, INDIA</span>
   </div>
 </footer>
