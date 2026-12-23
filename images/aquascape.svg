@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bg-glow-scp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#103544" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#05151e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-scp" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="450" fill="none"/>
+  <circle cx="300" cy="225" r="180" fill="url(#bg-glow-scp)"/>
+  <circle cx="300" cy="225" r="160" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.15" stroke-dasharray="4 6"/>
+
+  <!-- Cable Drum & Tether Line -->
+  <circle cx="300" cy="100" r="30" fill="#0d2735" stroke="#8be7e4" stroke-width="2"/>
+  <circle cx="300" cy="100" r="12" fill="#113646" stroke="#8be7e4" stroke-width="1.5"/>
+  <line x1="300" y1="130" x2="300" y2="190" stroke="#8be7e4" stroke-width="2.5" stroke-dasharray="4 2"/>
+
+  <!-- Hand-Held Underwater Lantern Probe Body -->
+  <path d="M260,190 L340,190 L330,290 L270,290 Z" fill="#0d2735" stroke="#8be7e4" stroke-width="2.5" filter="url(#glow-scp)"/>
+  <circle cx="300" cy="240" r="22" fill="#05151e" stroke="#8be7e4" stroke-width="2"/>
+  <circle cx="300" cy="240" r="10" fill="#8be7e4" filter="url(#glow-scp)"/>
+
+  <!-- Colored Fish-Attracting LED Rings -->
+  <circle cx="275" cy="215" r="4" fill="#00ffcc" filter="url(#glow-scp)"/>
+  <circle cx="325" cy="215" r="4" fill="#ff007f" filter="url(#glow-scp)"/>
+  <circle cx="275" cy="265" r="4" fill="#00e5ff" filter="url(#glow-scp)"/>
+  <circle cx="325" cy="265" r="4" fill="#76ff03" filter="url(#glow-scp)"/>
+
+  <!-- WiFi Broadcast Waves to Surface Phone -->
+  <path d="M360,90 A25,25 0 0,1 390,115" fill="none" stroke="#8be7e4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M370,80 A40,40 0 0,1 415,120" fill="none" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.7" stroke-linecap="round"/>
+
+  <!-- Fish Silhouettes in Viewing Field -->
+  <path d="M200,240 Q220,230 235,240 Q220,250 200,240 L190,235 L190,245 Z" fill="#8be7e4" fill-opacity="0.6"/>
+  <path d="M380,270 Q400,260 415,270 Q400,280 380,270 L370,265 L370,275 Z" fill="#8be7e4" fill-opacity="0.4"/>
+
+  <!-- HUD Text -->
+  <text x="300" y="340" font-family="'DM Mono', monospace" font-size="11" fill="#8be7e4" text-anchor="middle" letter-spacing="2">AQUASCAPE 20M</text>
+  <text x="300" y="357" font-family="'DM Mono', monospace" font-size="9" fill="#a1b2b7" text-anchor="middle" letter-spacing="1">HANDHELD OPTICAL FISH FINDER &amp; VIEWER</text>
+</svg>

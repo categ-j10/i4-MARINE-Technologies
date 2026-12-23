@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bg-glow-serv" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#103544" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#05151e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8be7e4" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#8be7e4" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="glow-serv" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="450" fill="none"/>
+  <circle cx="300" cy="225" r="180" fill="url(#bg-glow-serv)"/>
+  <circle cx="300" cy="225" r="160" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.15" stroke-dasharray="4 6"/>
+
+  <!-- Water Surface Line -->
+  <line x1="100" y1="140" x2="500" y2="140" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+
+  <!-- Survey Vessel Surface Silhouette -->
+  <polygon points="180,140 200,115 320,115 340,140" fill="#0d2735" stroke="#8be7e4" stroke-width="2" filter="url(#glow-serv)"/>
+  <rect x="235" y="100" width="45" height="16" rx="2" fill="#113646" stroke="#8be7e4" stroke-width="1"/>
+
+  <!-- Bathymetric Sonar Scan Fan Beam -->
+  <polygon points="260,140 120,320 400,320" fill="url(#beam-grad)"/>
+  <line x1="260" y1="140" x2="120" y2="320" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.6"/>
+  <line x1="260" y1="140" x2="400" y2="320" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.6"/>
+
+  <!-- 3D Contour Bathymetric Seabed Grid -->
+  <path d="M100,330 Q200,290 300,335 T500,310" fill="none" stroke="#8be7e4" stroke-width="2" filter="url(#glow-serv)"/>
+  <path d="M90,350 Q190,310 290,355 T490,330" fill="none" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.7"/>
+  <path d="M80,370 Q180,330 280,375 T480,350" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4"/>
+  <line x1="150" y1="310" x2="130" y2="360" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="2 3"/>
+  <line x1="230" y1="320" x2="210" y2="370" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="2 3"/>
+  <line x1="310" y1="335" x2="290" y2="385" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="2 3"/>
+  <line x1="390" y1="320" x2="370" y2="370" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="2 3"/>
+
+  <!-- Subsea ROV inspecting Dam Wall / Structure -->
+  <rect x="440" y="160" width="50" height="170" fill="#0d2735" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.5"/>
+  <rect x="400" y="220" width="28" height="20" rx="3" fill="#113646" stroke="#8be7e4" stroke-width="1.5" filter="url(#glow-serv)"/>
+  <circle cx="450" cy="230" r="8" fill="none" stroke="#8be7e4" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="428" y1="230" x2="442" y2="230" stroke="#8be7e4" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- HUD Text -->
+  <text x="300" y="410" font-family="'DM Mono', monospace" font-size="11" fill="#8be7e4" text-anchor="middle" letter-spacing="2">BATHYMETRY &amp; SUBSEA INSPECTION</text>
+  <text x="300" y="426" font-family="'DM Mono', monospace" font-size="9" fill="#a1b2b7" text-anchor="middle" letter-spacing="1">HIGH-RESOLUTION VOLUMETRIC MAPPING</text>
+</svg>

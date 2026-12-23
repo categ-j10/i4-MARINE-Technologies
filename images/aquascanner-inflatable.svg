@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bg-glow-inf" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#103544" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#05151e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-inf" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="450" fill="none"/>
+  <circle cx="300" cy="225" r="180" fill="url(#bg-glow-inf)"/>
+  <circle cx="300" cy="225" r="160" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.15" stroke-dasharray="4 6"/>
+
+  <!-- Sonar Beam -->
+  <polygon points="300,270 230,390 370,390" fill="#8be7e4" fill-opacity="0.1"/>
+  <line x1="300" y1="270" x2="230" y2="390" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="3 3"/>
+  <line x1="300" y1="270" x2="370" y2="390" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="3 3"/>
+  <path d="M250,370 Q300,385 350,370" fill="none" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.5"/>
+
+  <!-- Inflatable Pontoon Collar (Heavy Duty Marine Grade) -->
+  <path d="M170,250 C170,190 220,160 300,160 C380,160 430,190 430,250 C430,270 410,280 380,275 C350,270 330,270 300,270 C270,270 250,270 220,275 C190,280 170,270 170,250 Z" fill="#0d2735" stroke="#8be7e4" stroke-width="3" filter="url(#glow-inf)"/>
+  
+  <!-- Inflatable Sponson Rib Segments -->
+  <path d="M190,210 Q210,230 200,255" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4"/>
+  <path d="M410,210 Q390,230 400,255" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4"/>
+  <path d="M250,170 Q265,195 255,220" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4"/>
+  <path d="M350,170 Q335,195 345,220" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4"/>
+
+  <!-- Center Rigid Modular Equipment Deck -->
+  <rect x="235" y="195" width="130" height="70" rx="6" fill="#113646" stroke="#8be7e4" stroke-width="1.5"/>
+
+  <!-- Battery & Electronics Box -->
+  <rect x="250" y="205" width="45" height="50" rx="3" fill="#071b24" stroke="#8be7e4" stroke-width="1"/>
+  <rect x="305" y="205" width="45" height="50" rx="3" fill="#071b24" stroke="#8be7e4" stroke-width="1"/>
+  <circle cx="272" cy="230" r="4" fill="#8be7e4"/>
+  <circle cx="327" cy="230" r="4" fill="#8be7e4"/>
+
+  <!-- Antenna Mast & GPS Puck -->
+  <line x1="300" y1="195" x2="300" y2="125" stroke="#8be7e4" stroke-width="2"/>
+  <ellipse cx="300" cy="120" rx="14" ry="6" fill="#8be7e4" filter="url(#glow-inf)"/>
+
+  <!-- HUD Text -->
+  <text x="300" y="335" font-family="'DM Mono', monospace" font-size="11" fill="#8be7e4" text-anchor="middle" letter-spacing="2">AQUASCANNER I-ASV</text>
+  <text x="300" y="352" font-family="'DM Mono', monospace" font-size="9" fill="#a1b2b7" text-anchor="middle" letter-spacing="1">RAPID DEPLOYMENT INFLATABLE ASV</text>
+</svg>

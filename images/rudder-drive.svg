@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bg-glow-prop" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#103544" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#05151e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-prop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="600" height="450" fill="none"/>
+  <circle cx="300" cy="225" r="180" fill="url(#bg-glow-prop)"/>
+  <circle cx="300" cy="225" r="160" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.15" stroke-dasharray="4 6"/>
+
+  <!-- Outboard Top Cowl -->
+  <path d="M265,110 C265,90 335,90 335,110 L330,165 L270,165 Z" fill="#0d2735" stroke="#8be7e4" stroke-width="2.5" filter="url(#glow-prop)"/>
+  <rect x="280" y="120" width="40" height="18" rx="3" fill="#113646" stroke="#8be7e4" stroke-width="1"/>
+  <text x="300" y="133" font-family="'DM Mono', monospace" font-size="8" fill="#8be7e4" text-anchor="middle">DOLPH-en</text>
+
+  <!-- Transom Mounting Bracket -->
+  <rect x="235" y="145" width="35" height="40" rx="3" fill="#113646" stroke="#8be7e4" stroke-width="1.5"/>
+  <circle cx="245" cy="165" r="4" fill="#8be7e4"/>
+
+  <!-- Shaft Column -->
+  <rect x="288" y="165" width="24" height="125" fill="#071b24" stroke="#8be7e4" stroke-width="2"/>
+  <line x1="300" y1="175" x2="300" y2="280" stroke="#8be7e4" stroke-width="1" stroke-dasharray="2 4"/>
+
+  <!-- Torpedo Lower Unit & Rudder Fin -->
+  <ellipse cx="300" cy="295" rx="48" ry="18" fill="#0d2735" stroke="#8be7e4" stroke-width="2" filter="url(#glow-prop)"/>
+  <polygon points="295,305 305,305 285,345 275,345" fill="#113646" stroke="#8be7e4" stroke-width="1.5"/>
+
+  <!-- 3-Blade Marine Propeller -->
+  <circle cx="252" cy="295" r="8" fill="#8be7e4" filter="url(#glow-prop)"/>
+  <path d="M252,295 Q235,265 240,250 Q255,270 252,295 Z" fill="#228b8e" stroke="#8be7e4" stroke-width="1.5"/>
+  <path d="M252,295 Q235,325 240,340 Q255,320 252,295 Z" fill="#228b8e" stroke="#8be7e4" stroke-width="1.5"/>
+  <path d="M252,295 Q220,295 210,290 Q225,305 252,295 Z" fill="#228b8e" stroke="#8be7e4" stroke-width="1.5"/>
+
+  <!-- Rotation & Thrust Wake Lines -->
+  <path d="M210,270 Q185,295 210,320" fill="none" stroke="#8be7e4" stroke-width="1.5" stroke-opacity="0.6" stroke-dasharray="3 3"/>
+  <path d="M190,260 Q160,295 190,330" fill="none" stroke="#8be7e4" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+
+  <!-- HUD Text -->
+  <text x="300" y="375" font-family="'DM Mono', monospace" font-size="11" fill="#8be7e4" text-anchor="middle" letter-spacing="2">DOLPH-EN e-OBM</text>
+  <text x="300" y="392" font-family="'DM Mono', monospace" font-size="9" fill="#a1b2b7" text-anchor="middle" letter-spacing="1">ELECTRIC OUTBOARDS &amp; RUDDER RETROFITS</text>
+</svg>
